@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { ProjectStatus } from "@/components/ui/ProjectStatus";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Gamepad2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { Suspense } from "react";
+import { CatalogueBackLink } from "@/components/showcase/CatalogueBackLink";
+import { WorkflowPlayer } from "@/components/showcase/WorkflowPlayer";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { appMedia, showcaseApps } from "@/data/app-showcase";
 
@@ -40,16 +44,13 @@ export default async function AppDetailPage({ params }: AppPageProps) {
   return (
     <main id="main-content" className="case-study">
       <header>
-        <Link href="/apps" className="case-back-link"><ArrowLeft size={16} aria-hidden="true" /> App Showcase</Link>
-        <p className="section-label mt-6 text-xs font-semibold uppercase">{app.collection} / {app.category}</p>
+        <Suspense fallback={<Link href="/apps#app-gallery" className="case-back-link"><ArrowLeft size={16} aria-hidden="true" /> Back to catalogue</Link>}>
+          <CatalogueBackLink />
+        </Suspense>
+        <p className="section-label mt-6 text-xs font-semibold uppercase">Original collection / {app.collection} / {app.category}</p>
         <h1 className="display-heading mt-3 text-4xl font-semibold sm:text-5xl">{app.title}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">{app.description}</p>
-        <p className="mt-3 text-sm font-semibold text-[var(--accent-primary)]">Working prototype</p>
-        {app.demo ? (
-          <a href={app.demo} className="btn-primary mt-5 px-5 py-3" target="_blank" rel="noopener noreferrer">
-            <Gamepad2 size={18} aria-hidden="true" /> Play {app.title}<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ) : null}
+        <ProjectStatus label="Working prototype" />
         <div className="relative mt-7 aspect-[8/5] overflow-hidden border border-[var(--border-primary)] bg-[var(--surface-primary)]">
           <Image src={media.desktop} alt={`${app.title} desktop workspace`} fill sizes="(min-width: 1100px) 64rem, 100vw" className="object-contain" loading="eager" />
         </div>
@@ -57,10 +58,7 @@ export default async function AppDetailPage({ params }: AppPageProps) {
       <section className="case-section">
         <h2>Workflow</h2>
         <figure>
-          <video controls playsInline preload="none" poster={media.detail} aria-label={`${app.title} workflow recording`} className="app-workflow-video">
-            <source src={media.video} type="video/mp4" />
-            <a href={media.video}>Download the workflow recording</a>
-          </video>
+          <WorkflowPlayer key={app.slug} title={app.title} poster={media.detail} src={media.video} />
           <figcaption className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">{app.workflow}</figcaption>
         </figure>
       </section>

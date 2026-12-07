@@ -1,0 +1,41 @@
+.exhibition { width:min(calc(100% - 3rem),78rem); margin:0 auto; color:#ecf4ed }
+.exhibition>section { margin:0 0 5rem; scroll-margin-top:5rem }
+.sectionHead { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.2rem }
+.sectionHead small,.evidence small { display:block; font:600 .71rem/1.5 ui-monospace,monospace; text-transform:uppercase; color:#91dfad }
+.sectionHead h2,.evidence h3 { font-family:Georgia,serif; font-weight:400; text-wrap:balance }
+.sectionHead h2 { font-size:3.3rem; line-height:1.05; margin:.35rem 0 0 }
+.sectionHead>a,.run span { display:flex; align-items:center; gap:.55rem }
+.sectionHead>a { font-size:.88rem; min-height:44px; font-weight:600; color:#b1edbf }
+.evidence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem }
+.evidenceImage { position:relative; aspect-ratio:1.68; overflow:hidden; border-radius:6px }
+.evidenceImage img,.run img { object-fit:contain }
+.evidence small { margin:.85rem 0 .35rem }
+.evidence h3 { font-size:1.5rem; line-height:1.2 }
+.evidence h3 svg { display:inline }
+.ribbon { overflow:hidden }
+.track,.run { display:flex; width:max-content }
+.track { animation:exhibitRun 55s linear infinite }
+.run { gap:1rem; padding-right:1rem }
+.run a { display:block; width:225px }
+.run a>div { position:relative; aspect-ratio:16/10; border-radius:5px; overflow:hidden }
+.run span { justify-content:space-between; font-size:.9rem; padding:.5rem 0 }
+@keyframes exhibitRun { to { transform:translateX(-50%) } }
+.ribbon:hover .track { animation-play-state:paused }
+.ribbon:focus-within { overflow-x:auto }
+.ribbon:focus-within .track { animation:none }
+.exhibition :focus-visible { outline:2px solid #9df6ae; outline-offset:-3px }
+@media(max-width:850px) { .exhibition{width:calc(100% - 2rem)} .sectionHead h2{font-size:2.55rem} }
+@media(max-width:700px) {
+  .exhibition>section {margin-bottom:3rem}
+  .sectionHead {align-items:center;gap:.6rem}
+  .sectionHead h2 {font-size:2rem}
+  .sectionHead>a {font-size:.76rem}
+  .evidence {grid-template-columns:1fr}
+  .evidence>a {display:grid;grid-template-columns:44% 1fr;align-content:center;align-items:center;gap:0 .8rem}
+  .evidenceImage {grid-row:span 2}
+  .evidence small {align-self:end;margin:0}
+  .evidence h3 {align-self:start;font-size:1.13rem}
+}
+@media(prefers-reduced-motion:reduce) { .ribbon{overflow-x:auto} .track{animation:none} .run[aria-hidden=true]{display:none} }
+:global(html[data-motion-paused]) .track {animation:none}
+:global(html[data-motion-paused]) .ribbon {overflow-x:auto}

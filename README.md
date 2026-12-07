@@ -10,9 +10,11 @@ A Next.js portfolio for a Melbourne-based Bachelor of Cybersecurity student buil
 - Desk AI Tutor Lab Alpha as the first flagship project, with a dedicated case study at `/projects/desk-ai-tutor`.
 - Project screenshot carousels, keyboard controls and enlarged image views.
 - Academic security and forensics evidence galleries with accurate contribution and scope notes.
-- A 26-app showcase at `/apps`, with five featured cases, a searchable gallery, individual workflow recordings and a playable Pigment Press browser demo.
+- A 26-app prototype library at `/apps`, with URL-backed search, category and collection filters, and recordings loaded on request.
+- Five separate Studio V2 projects, each with interface captures, workflow video and scoped release evidence.
+- A cross-discipline directory at `/work` and a collection of security and university cases at `/cybersecurity`.
 - Fuze Frenzy and Survive Mamagaga screenshot galleries from their local development builds.
-- Abyss Bond animated GIF preview and playable Unity Web build. The game iframe is mounted only after Play Prototype and Load Game; desktop keyboard and mouse are recommended.
+- `/games` collects gameplay captures, technical notes and project links for three development prototypes.
 
 ## Stack
 
@@ -38,7 +40,7 @@ npm.cmd run start -- -p 3001
 
 The production server serves the most recent build. Rebuild and restart it after source changes. Use the development server for live editing.
 
-Check desktop, tablet, 390px and 320px layouts, keyboard navigation, modal focus return, reduced motion, screenshot controls and Unity's user-triggered loading. A successful build does not replace visual review.
+Check desktop, tablet, 390px and 320px layouts, keyboard navigation, modal focus return, reduced motion, screenshot controls and on-demand video playback. Game runtimes must not be publicly accessible.
 
 ## Content and Assets
 
@@ -49,10 +51,11 @@ Check desktop, tablet, 390px and 320px layouts, keyboard navigation, modal focus
 - `src/lib/project-gallery.ts`: discovers actual screenshots from `public/projects/desk-ai-tutor`, sorts filenames and supplies captions/alt text. Add descriptions for new screenshots here and rebuild.
 - `src/components/projects/ProjectGallery.tsx`: shared carousel and accessible enlarged image experience.
 - `public/projects`: project previews and screenshots.
-- `public/projects/evidence`: academic evidence images.
+- `src/data/university.ts` and `public/projects/university`: academic cases and reviewed, public-facing figures only.
+- `src/data/studio-v2.ts` and `public/studio-v2`: five local apps, release notes and recordings.
 - `public/app-showcase`: original app workspace and workflow captures from the Agency Six and Prototype Lab release galleries, encoded as WebP stills and silent MP4s.
-- `public/apps/20-pigment-press`: the self-contained Prototype Lab export and bundled dependency notices. Refresh the folder from the original Vite build, keeping its asset base path `/apps/20-pigment-press/`.
-- `public/unity/abyss-bond`: the playable Unity Web export.
+- `public/app-showcase/pigment-press`: screenshots and a workflow recording.
+- `public/projects/abyss-bond`: recorded gameplay media only.
 - `public/certificates`: verified course-certificate assets.
 
 The homepage retains the study-sessions screenshot as its flagship preview. The Desk AI Tutor case-study hero uses the source-aware study view. Both reference supplied public assets directly.

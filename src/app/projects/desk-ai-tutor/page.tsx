@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Tag } from "@/components/ui/Tag";
+import { ProjectStatus } from "@/components/ui/ProjectStatus";
 import { deskAITutorCaseStudy as study } from "@/data/desk-ai-tutor";
 import { getPortfolioProjects } from "@/lib/project-gallery";
 
@@ -39,7 +40,7 @@ export default function DeskAITutorPage() {
         <p className="section-label mt-7 text-xs font-semibold uppercase tracking-[0.16em]">{project.category}</p>
         <h1 className="display-heading mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">{project.description}</p>
-        <p className="mt-4 text-sm font-semibold text-[var(--accent-primary)]">{project.status}</p>
+        <ProjectStatus label={project.status} />
         {heroImage ? (
           <figure className="mt-8">
             <div className="relative aspect-[4/3] max-h-[52vh] w-full overflow-hidden border border-[var(--border-primary)] bg-[var(--background-secondary)]">

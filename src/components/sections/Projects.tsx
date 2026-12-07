@@ -4,13 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ExternalLink,
-  Gamepad2,
   GitBranch,
   Images,
   Info,
   ArrowRight,
-  Maximize2,
-  RotateCcw,
   X,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -50,11 +47,6 @@ function ProjectPreview({ project }: ProjectPreviewProps) {
         className={project.detailsGallery?.length ? "object-contain" : "object-cover"}
         onError={() => setFailed(true)}
       />
-      {project.playable ? (
-        <span className="gameplay-preview-cue" aria-hidden="true">
-          <Gamepad2 size={16} />
-        </span>
-      ) : null}
     </div>
   );
 }
@@ -62,36 +54,27 @@ function ProjectPreview({ project }: ProjectPreviewProps) {
 export function Projects({ projects }: { projects: Project[] }) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedEvidence, setSelectedEvidence] = useState<ProjectEvidenceImage | null>(null);
-  const [selectedGame, setSelectedGame] = useState<Project | null>(null);
-  const [isGameRequested, setIsGameRequested] = useState(false);
-  const [isGameLoading, setIsGameLoading] = useState(false);
-  const [gameError, setGameError] = useState<string | null>(null);
-  const [iframeKey, setIframeKey] = useState(0);
   const detailsTitleId = useId();
   const evidenceTitleId = useId();
-  const gameTitleId = useId();
-  const gameFrameRef = useRef<HTMLDivElement | null>(null);
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const evidenceRef = useRef<HTMLDivElement | null>(null);
-  const gameRef = useRef<HTMLDivElement | null>(null);
   const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
   const evidenceTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const activeLayerRef = useRef<"details" | "evidence" | "game" | null>(null);
-  const gameRequestRef = useRef(0);
+  const activeLayerRef = useRef<"details" | "evidence" | null>(null);
 
-  const isModalOpen = Boolean(selectedProject || selectedGame || selectedEvidence);
+  const isModalOpen = Boolean(selectedProject || selectedEvidence);
 
   useEffect(() => {
     if (!isModalOpen) {
       return;
     }
 
-    const modal = selectedEvidence ? evidenceRef.current : selectedGame ? gameRef.current : detailsRef.current;
+    const modal = selectedEvidence ? evidenceRef.current : detailsRef.current;
     const trigger = selectedEvidence ? evidenceTriggerRef.current : projectTriggerRef.current;
     const returningToDetails = activeLayerRef.current === "evidence" && !selectedEvidence && Boolean(selectedProject);
-    activeLayerRef.current = selectedEvidence ? "evidence" : selectedGame ? "game" : "details";
+    activeLayerRef.current = selectedEvidence ? "evidence" : "details";
     const previousOverflow = document.body.style.overflow;
-    const focusableSelector = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
     document.body.style.overflow = "hidden";
     if (returningToDetails && evidenceTriggerRef.current?.isConnected) {
       evidenceTriggerRef.current.focus();
@@ -104,8 +87,6 @@ export function Projects({ projects }: { projects: Project[] }) {
         event.preventDefault();
         if (selectedEvidence) {
           setSelectedEvidence(null);
-        } else if (selectedGame) {
-          closeGameModal();
         } else {
           setSelectedProject(null);
         }
@@ -139,20 +120,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         projectTriggerRef.current?.focus();
       }
     };
-  }, [isModalOpen, selectedEvidence, selectedGame, selectedProject]);
-
-  function openGameModal(project: Project, trigger: HTMLButtonElement) {
-    if (!selectedProject) {
-      projectTriggerRef.current = trigger;
-    }
-    gameRequestRef.current += 1;
-    setSelectedProject(null);
-    setSelectedEvidence(null);
-    setSelectedGame(project);
-    setIsGameRequested(false);
-    setIsGameLoading(false);
-    setGameError(null);
-  }
+  }, [isModalOpen, selectedEvidence, selectedProject]);
 
   function openProjectDetails(project: Project, trigger: HTMLButtonElement) {
     projectTriggerRef.current = trigger;
@@ -162,57 +130,6 @@ export function Projects({ projects }: { projects: Project[] }) {
   function openEvidence(image: ProjectEvidenceImage, trigger: HTMLButtonElement) {
     evidenceTriggerRef.current = trigger;
     setSelectedEvidence(image);
-  }
-
-  function closeGameModal() {
-    gameRequestRef.current += 1;
-    setSelectedGame(null);
-    setIsGameRequested(false);
-    setIsGameLoading(false);
-    setGameError(null);
-  }
-
-  async function loadGame(project: Project) {
-    if (!project.playable) {
-      return;
-    }
-
-    setGameError(null);
-    setIsGameLoading(true);
-    const request = ++gameRequestRef.current;
-
-    try {
-      const response = await fetch(project.playable.url, { method: "HEAD" });
-      if (request !== gameRequestRef.current) {
-        return;
-      }
-      if (!response.ok) {
-        throw new Error("The Unity build could not be found.");
-      }
-
-      setIsGameRequested(true);
-      setIframeKey((value) => value + 1);
-    } catch {
-      if (request !== gameRequestRef.current) {
-        return;
-      }
-      setIsGameLoading(false);
-      setGameError("The Unity build could not be loaded from the configured path.");
-    }
-  }
-
-  function reloadGame() {
-    setGameError(null);
-    setIsGameLoading(true);
-    setIframeKey((value) => value + 1);
-  }
-
-  async function requestFullscreen() {
-    try {
-      await gameFrameRef.current?.requestFullscreen();
-    } catch {
-      setGameError("Fullscreen is not available in this browser.");
-    }
   }
 
   return (
@@ -229,7 +146,6 @@ export function Projects({ projects }: { projects: Project[] }) {
             <article
               key={project.slug}
               className="project-card"
-              data-playable={project.playable ? "true" : "false"}
               data-gallery={project.detailsGallery?.length ? "true" : "false"}
               data-flagship={project.flagship ? "true" : "false"}
             >
@@ -242,11 +158,6 @@ export function Projects({ projects }: { projects: Project[] }) {
                   <h3 className="display-heading text-xl font-semibold leading-tight text-[var(--text-primary)]">
                     {project.cardTitleLabel ?? project.title}
                   </h3>
-                  {project.playable ? (
-                    <span className="playable-badge px-3 py-1 text-xs font-semibold">
-                      Playable Prototype
-                    </span>
-                  ) : null}
                 </div>
                 <p className="mt-3 flex-1 text-sm leading-7 text-[var(--text-secondary)]">
                   {project.description}
@@ -285,16 +196,6 @@ export function Projects({ projects }: { projects: Project[] }) {
                       )}
                       {project.evidenceLabel ?? "Details"}
                     </button>
-                    {project.playable ? (
-                      <button
-                        type="button"
-                        className="btn-primary px-4 py-2"
-                        onClick={(event) => openGameModal(project, event.currentTarget)}
-                      >
-                        <Gamepad2 size={16} aria-hidden="true" />
-                        Play Prototype
-                      </button>
-                    ) : null}
                     {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
@@ -319,7 +220,6 @@ export function Projects({ projects }: { projects: Project[] }) {
                     ) : null}
                     {!project.githubUrl &&
                     !project.liveUrl &&
-                    !project.playable &&
                     project.comingSoon &&
                     !project.evidenceImages?.length ? (
                       <span className="inline-flex min-h-10 items-center rounded-md border border-[var(--border-primary)] px-4 py-2 text-sm text-[var(--text-muted)]">
@@ -373,59 +273,17 @@ export function Projects({ projects }: { projects: Project[] }) {
               </button>
             </div>
 
-            {selectedProject.playable && selectedProject.image ? (
-              <div className="mt-6 border-t border-[var(--border-primary)] pt-5">
-                <div className="relative aspect-video overflow-hidden border border-[var(--border-hover)] bg-black shadow-[inset_0_0_0_1px_rgba(237,245,239,0.035)]">
-                  <Image
-                    src={selectedProject.image}
-                    alt={selectedProject.previewAlt ?? `${selectedProject.title} preview`}
-                    fill
-                    unoptimized={selectedProject.image.endsWith(".gif")}
-                    sizes="(min-width: 1024px) 64rem, 100vw"
-                    className="object-cover"
-                  />
-                  <span className="playable-badge absolute left-3 top-3 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em]">
-                    Playable Prototype
-                  </span>
-                  <span className="gameplay-preview-cue" aria-hidden="true">
-                    <Gamepad2 size={16} />
-                  </span>
-                </div>
-                <h4 className="display-heading mt-5 text-2xl font-semibold text-[var(--text-primary)]">
-                  {selectedProject.title}
-                </h4>
-                <p className="mt-3 text-base leading-8 text-[var(--text-secondary)]">
-                  {selectedProject.longDescription}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {selectedProject.technologies.map((technology) => (
-                    <Tag key={technology}>{technology}</Tag>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  className="btn-primary mt-6 px-5 py-3"
-                  onClick={(event) => openGameModal(selectedProject, event.currentTarget)}
-                >
-                  <Gamepad2 size={16} aria-hidden="true" />
-                  Play Prototype
-                </button>
-              </div>
-            ) : (
-              <>
-                {selectedProject.flagship ? (
-                  <h4 className="display-heading mt-6 text-lg font-semibold text-[var(--text-primary)]">Overview</h4>
-                ) : null}
-                <p className="mt-5 text-base leading-8 text-[var(--text-secondary)]">
-                  {selectedProject.longDescription}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {selectedProject.technologies.map((technology) => (
-                    <Tag key={technology}>{technology}</Tag>
-                  ))}
-                </div>
-              </>
-            )}
+            {selectedProject.flagship ? (
+              <h4 className="display-heading mt-6 text-lg font-semibold text-[var(--text-primary)]">Overview</h4>
+            ) : null}
+            <p className="mt-5 text-base leading-8 text-[var(--text-secondary)]">
+              {selectedProject.longDescription}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {selectedProject.technologies.map((technology) => (
+                <Tag key={technology}>{technology}</Tag>
+              ))}
+            </div>
 
             {selectedProject.features?.length ? (
               <div className="mt-6 border-t border-[var(--border-primary)] pt-5">
@@ -589,118 +447,6 @@ export function Projects({ projects }: { projects: Project[] }) {
                 sizes="100vw"
                 className="object-contain"
               />
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {selectedGame?.playable ? (
-        <div
-          ref={gameRef}
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/85 px-3 py-4 backdrop-blur-sm sm:items-center sm:px-5"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={gameTitleId}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeGameModal();
-            }
-          }}
-        >
-          <div className="gothic-modal max-h-[94vh] w-full max-w-6xl overflow-y-auto p-4 shadow-2xl sm:p-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div>
-                <p className="section-label text-xs font-semibold uppercase tracking-[0.22em]">
-                  Playable prototype
-                </p>
-                <h3
-                  id={gameTitleId}
-                  className="display-heading mt-2 text-2xl font-semibold text-[var(--text-primary)]"
-                >
-                  {selectedGame.title}
-                </h3>
-                <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--text-secondary)]">
-                  {selectedGame.playable.desktopNote}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="icon-control size-10 rounded-full"
-                aria-label="Close Unity prototype"
-                onClick={closeGameModal}
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {!isGameRequested ? (
-                <button
-                  type="button"
-                  className="btn-primary px-4 py-2"
-                  disabled={isGameLoading}
-                  onClick={() => loadGame(selectedGame)}
-                >
-                  <Gamepad2 size={16} aria-hidden="true" />
-                  Load Game
-                </button>
-              ) : null}
-              {isGameRequested ? (
-                <button type="button" className="project-link" onClick={reloadGame}>
-                  <RotateCcw size={16} aria-hidden="true" />
-                  Reload game
-                </button>
-              ) : null}
-              <a
-                href={selectedGame.playable.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
-              >
-                <ExternalLink size={16} aria-hidden="true" />
-                Open in new tab
-              </a>
-              {isGameRequested ? (
-                <button type="button" className="project-link" onClick={requestFullscreen}>
-                  <Maximize2 size={16} aria-hidden="true" />
-                  Fullscreen
-                </button>
-              ) : null}
-            </div>
-
-            {gameError ? <p className="danger-panel mt-4 p-3 text-sm">{gameError}</p> : null}
-
-            <div
-              ref={gameFrameRef}
-              className="mt-5 overflow-hidden border border-[var(--border-hover)] bg-black shadow-[inset_0_0_0_1px_rgba(237,245,239,0.035)]"
-            >
-              {isGameRequested ? (
-                <div className="relative aspect-video w-full max-h-[72vh]">
-                  {isGameLoading ? (
-                    <div className="absolute inset-0 z-10 grid place-items-center bg-black text-sm text-[var(--text-secondary)]">
-                      Loading Unity prototype...
-                    </div>
-                  ) : null}
-                  <iframe
-                    key={iframeKey}
-                    title={`${selectedGame.title} playable Unity prototype`}
-                    src={selectedGame.playable.url}
-                    loading="lazy"
-                    allow="fullscreen"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                    onLoad={() => setIsGameLoading(false)}
-                    onError={() => {
-                      setIsGameLoading(false);
-                      setGameError("The Unity build could not be loaded in the embedded player.");
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="grid aspect-video w-full place-items-center px-5 text-center text-sm leading-6 text-[var(--text-secondary)]">
-                  Select Load Game to start the Unity Web build.
-                </div>
-              )}
             </div>
           </div>
         </div>

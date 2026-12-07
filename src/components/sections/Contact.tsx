@@ -1,54 +1,20 @@
-import { GitBranch, Link2, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/portfolio";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className="section-shell">
-      <SectionHeading
-        eyebrow="Let's connect"
-        title="Interested in working together?"
-        description="I’m open to software, applied AI and cybersecurity opportunities in Melbourne."
-      />
-      <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
-        <a href={`mailto:${siteConfig.email}`} className="contact-tile">
-          <Mail size={22} aria-hidden="true" />
-          <span>
-            <strong>Email</strong>
-            <small>{siteConfig.email}</small>
-          </span>
-        </a>
-        <a
-          href={siteConfig.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-tile"
-        >
-          <Link2 size={22} aria-hidden="true" />
-          <span>
-            <strong>LinkedIn</strong>
-            <small>Connect on LinkedIn</small>
-          </span>
-        </a>
-        <a
-          href={siteConfig.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-tile"
-        >
-          <GitBranch size={22} aria-hidden="true" />
-          <span>
-            <strong>GitHub</strong>
-            <small>View GitHub</small>
-          </span>
-        </a>
-        <div className="contact-tile">
-          <MapPin size={22} aria-hidden="true" />
-          <span>
-            <strong>Location</strong>
-            <small>{siteConfig.location}</small>
-          </span>
-        </div>
+    <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
+      <div>
+        <small>Contact / Melbourne, Australia</small>
+        <h2 id="contact-heading">Let&rsquo;s talk.</h2>
+        <p>I&rsquo;m open to software, applied AI and cybersecurity opportunities.</p>
+      </div>
+      <div className={styles.links}>
+        <a className={styles.email} href={`mailto:${siteConfig.email}`}>{siteConfig.email} <ArrowUpRight aria-hidden="true" /></a>
+        <div>{[["LinkedIn", siteConfig.linkedinUrl], ["GitHub", siteConfig.githubUrl]].map(([name, href]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        ))}</div>
       </div>
     </section>
   );

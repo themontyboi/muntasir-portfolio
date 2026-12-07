@@ -28,6 +28,7 @@ export type Project = {
   evidenceLabel?: string;
   evidenceImages?: ProjectEvidenceImage[];
   detailsGallery?: ProjectEvidenceImage[];
+  recording?: { src: string; poster: string; caption: string };
   contributionNote?: string;
   ethicsNote?: string;
   limitationsNote?: string;
@@ -40,10 +41,6 @@ export type Project = {
   engineeringFocus?: string;
   developmentNote?: string;
   detailsUrl?: string;
-  playable?: {
-    url: string;
-    desktopNote: string;
-  };
 };
 
 export type ProjectEvidenceImage = {

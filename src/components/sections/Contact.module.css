@@ -1,0 +1,9 @@
+.contact{width:min(100% - 3rem,72rem);margin:0 auto;padding:5rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;scroll-margin-top:5rem}
+.contact small{font:.75rem ui-monospace,monospace;text-transform:uppercase;color:#98d9ac}
+.contact h2{font:400 4.6rem/1.12 Georgia,serif;margin:.6rem 0}
+.contact p{max-width:36ch;color:var(--text-secondary)}
+.links a{display:inline-flex;min-height:44px;align-items:center;gap:.45rem;color:#b9f0c2}
+.links a:hover{text-decoration:underline;text-underline-offset:.25em}
+.links>div{display:flex;gap:1.4rem}
+.links .email{font-size:1.45rem;color:var(--text-primary);overflow-wrap:anywhere}
+@media(max-width:759px){.contact{grid-template-columns:1fr;gap:1.4rem;padding:3rem 0;width:calc(100% - 2rem)}.contact h2{font-size:3rem}.links .email{font-size:1.15rem}}

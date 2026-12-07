@@ -4,10 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { ResumeModal } from "@/components/resume/ResumeModal";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
+import "./studio.css";
+import { EmeraldParticles } from "@/components/studio/EmeraldParticles";
 
 const portfolioTitle = "Muntasir Hasan | Cybersecurity, Local AI & Software Engineering";
 const portfolioDescription =
-  "Portfolio of Muntasir Hasan, a Melbourne-based developer building software applications, local AI tools, video workflows and playable game prototypes.";
+  "Portfolio of Muntasir Hasan, a Melbourne-based developer building software applications, local AI tools, video workflows and game prototypes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,6 +56,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <EmeraldParticles />
         <Header />
         {children}
         <Footer />

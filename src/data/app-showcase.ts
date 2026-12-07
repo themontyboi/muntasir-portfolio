@@ -8,7 +8,6 @@ export type ShowcaseApp = {
   description: string;
   workflow: string;
   evidence?: string;
-  demo?: string;
 };
 
 export const showcaseApps: ShowcaseApp[] = [
@@ -60,7 +59,7 @@ export const showcaseApps: ShowcaseApp[] = [
   { slug: "cutmark", title: "Cutmark", collection: "Prototype Lab", category: "Learning & Media", description: "A transcript-first audio workspace with precise seeking, bookmarks and export.", workflow: "Find a phrase, seek to the matched audio, bookmark it and export a timestamped note." },
   { slug: "pacecraft", title: "Pacecraft", collection: "Prototype Lab", category: "Personal Tools", description: "An interval workout planner with a timer and session history.", workflow: "Build a work-and-rest plan, run the timer and review the completed session." },
   { slug: "leaf-ledger", title: "Leaf Ledger", collection: "Prototype Lab", category: "Personal Tools", description: "A plant-care journal with due dates, snoozing and reversible care events.", workflow: "Open a plant, log a care task and check how its schedule and history update." },
-  { slug: "pigment-press", title: "Pigment Press", collection: "Prototype Lab", category: "Browser Games", description: "A printmaking puzzle about aligning three ink layers to match a reference print.", workflow: "Select each stencil pass, adjust its alignment and pull a print to compare with the target.", demo: "/apps/20-pigment-press/index.html" },
+  { slug: "pigment-press", title: "Pigment Press", collection: "Prototype Lab", category: "Browser Games", description: "A printmaking puzzle about aligning three ink layers to match a reference print.", workflow: "Select each stencil pass, adjust its alignment and pull a print to compare with the target." },
   { slug: "signal-garden", title: "Signal Garden", collection: "Prototype Lab", category: "Browser Games", description: "A relay puzzle with rotatable paths, powered blooms and forbidden connections.", workflow: "Rotate tiles to energise the blooms, avoid the thorn and unlock the next board." },
   { slug: "freight-tactics", title: "Freight Tactics", collection: "Prototype Lab", category: "Browser Games", description: "A deterministic cargo-drafting game with capacity and timing trade-offs.", workflow: "Draft cargo, allocate it across two bays, dispatch the manifest and inspect the score." },
 ];

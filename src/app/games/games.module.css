@@ -1,0 +1,40 @@
+.collection {
+  width: min(100% - 2.5rem, 76rem);
+  margin: auto;
+  padding: 7rem 0 4rem;
+}
+.collection h1 { max-width: 18ch; margin: 1.5rem 0; font-size: 4rem; line-height: 1.05; }
+.index { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-bottom: 2rem; }
+.index a, .link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.index small, .label, .link { color: var(--accent-primary); }
+.index a:hover, .link:hover { text-decoration: underline; }
+.entry {
+  scroll-margin-top: 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "intro media" "story media";
+  grid-template-rows: auto 1fr;
+  gap: 0 3rem;
+  align-items: start;
+  padding: 3rem 0;
+}
+.intro { grid-area: intro; max-width: 48ch; }
+.story { grid-area: story; max-width: 48ch; }
+.media { grid-area: media; }
+.intro h2 { margin: .65rem 0 1rem; font-size: 2.4rem; line-height: 1.12; }
+.intro p:not(.label), .story p { line-height: 1.65; color: var(--text-secondary); }
+.label, .tech { font-size: .8rem; }
+.tech { margin: 1rem 0; font-weight: 600; }
+.link { margin-top: .65rem; }
+.media { min-width: 0; }
+.media figure > div { margin-top: 0; }
+.entry[id="abyss-bond"] figure { max-width: 28rem; }
+.captures { margin-top: .8rem; }
+.captures summary { padding: .85rem 0; cursor: pointer; }
+.entry figcaption { margin-top: .75rem; font-size: .875rem; color: var(--text-secondary); }
+@media (max-width: 760px) {
+  .collection { padding-top: 6rem; }
+  .collection h1 { font-size: 2.65rem; }
+  .entry { grid-template: "intro" auto "media" auto "story" auto / minmax(0, 1fr); gap: 1rem; padding: 2rem 0; }
+  .intro h2 { font-size: 2rem; }
+}

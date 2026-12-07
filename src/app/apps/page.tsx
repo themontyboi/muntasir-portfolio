@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowDown } from "lucide-react";
-import { AppCard } from "@/components/showcase/AppCard";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { connection } from "next/server";
 import { AppGallery } from "@/components/showcase/AppGallery";
-import { featuredApps, galleryApps, showcaseApps } from "@/data/app-showcase";
+import { showcaseApps } from "@/data/app-showcase";
+import styles from "@/components/studio/WorkIndex.module.css";
 
 const description = "Explore Muntasir Hasan's 26 application prototypes across Agency Six and Prototype Lab, with real screenshots and workflow recordings.";
 
@@ -14,26 +15,22 @@ export const metadata: Metadata = {
   openGraph: { title: "App Showcase | Muntasir Hasan", description, url: "/apps" },
 };
 
-export default function AppShowcasePage() {
+export default async function AppShowcasePage() {
+  await connection();
   return (
-    <main id="main-content" className="app-showcase-shell">
+    <main id="main-content" className={`app-showcase-shell ${styles.libraryPage}`}>
       <header className="mb-9 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Link href="/#featured-apps" className="case-back-link"><ArrowLeft size={16} aria-hidden="true" /> Portfolio</Link>
-          <h1 className="display-heading mt-6 text-4xl font-semibold sm:text-5xl">App Showcase</h1>
-          <p className="mt-3 text-base leading-7 text-[var(--text-secondary)]">{showcaseApps.length} prototypes from Agency Six and Prototype Lab.</p>
+          <Link href="/" className="case-back-link"><ArrowLeft size={16} aria-hidden="true" /> Portfolio</Link>
+          <p className="section-label mt-4 text-xs font-semibold uppercase">Original collection</p>
+          <h1 className="display-heading mt-2 text-4xl font-semibold sm:text-5xl">Application library</h1>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">{showcaseApps.length} prototypes from Agency Six and Prototype Lab.</p>
         </div>
-        <a href="#app-gallery" className="btn-secondary px-4 py-3">Browse app gallery <ArrowDown size={16} aria-hidden="true" /></a>
+        <Link href="/#studio" className="case-back-link min-h-11">Studio V2 collection <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </header>
-      <section aria-labelledby="showcase-featured-title">
-        <h2 id="showcase-featured-title" className="display-heading mb-4 text-2xl font-semibold">Featured cases</h2>
-        <div className="app-grid app-grid--featured">
-          {featuredApps.map((app, index) => <AppCard key={app.slug} app={app} lead={index === 0} />)}
-        </div>
-      </section>
       <section id="app-gallery" className="app-gallery-section" aria-labelledby="app-gallery-title">
-        <h2 id="app-gallery-title" className="display-heading mb-5 text-2xl font-semibold">App gallery</h2>
-        <AppGallery apps={galleryApps} />
+        <h2 id="app-gallery-title" className="sr-only">Browse prototypes</h2>
+        <AppGallery apps={showcaseApps} />
       </section>
     </main>
   );

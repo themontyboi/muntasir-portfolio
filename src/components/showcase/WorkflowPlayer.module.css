@@ -1,0 +1,29 @@
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  max-height: 36rem;
+  margin-top: 1rem;
+  background: #090c0a;
+}
+.player[data-kind="gameplay"] { aspect-ratio: 16 / 9; }
+.player video, .poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+.poster { position: relative; cursor: pointer; }
+.badge, .close, .message {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem .8rem;
+  color: white;
+  background: rgb(7 14 10 / 92%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 4px;
+  font-size: .875rem;
+}
+.badge { bottom: .75rem; left: .75rem; min-height: 44px; }
+.close { top: .5rem; right: .5rem; width: 44px; height: 44px; cursor: pointer; }
+.message { top: .5rem; left: .5rem; max-width: calc(100% - 4.5rem); flex-wrap: wrap; }
+.message a { text-decoration: underline; }
+.player button:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px; }

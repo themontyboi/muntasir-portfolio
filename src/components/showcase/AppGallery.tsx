@@ -1,22 +1,28 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { useState } from "react";
+import { RotateCcw, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useRef } from "react";
+import { catalogueFilters, collections, filterKey, filterQuery } from "./catalogue-filters";
 import { AppCard } from "@/components/showcase/AppCard";
 import { appCategories, type ShowcaseApp } from "@/data/app-showcase";
 
 export function AppGallery({ apps }: { apps: ShowcaseApp[] }) {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
-  const term = search.trim().toLowerCase();
+  const filters = catalogueFilters(useSearchParams());
+  const editing = useRef(false);
+  const term = filters.q.trim().toLowerCase();
+  const query = filterQuery(filters);
   const results = apps.filter((app) => (
-    (category === "all" || app.category === category) &&
-    `${app.title} ${app.description} ${app.category}`.toLowerCase().includes(term)
+    (!filters.category || filterKey(app.category) === filters.category) &&
+    (!filters.collection || filterKey(app.collection) === filters.collection) &&
+    [app.title, app.slug, app.description, app.category, app.collection, app.workflow].join(" ").toLowerCase().includes(term)
   ));
 
-  function reset() {
-    setSearch("");
-    setCategory("all");
+  function change(patch: Partial<typeof filters>, replace = false) {
+    const url = new URL(window.location.href);
+    url.search = filterQuery({ ...catalogueFilters(url.searchParams), ...patch });
+    if (replace) window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
   }
 
   return (
@@ -26,26 +32,39 @@ export function AppGallery({ apps }: { apps: ShowcaseApp[] }) {
           <span>Search the gallery</span>
           <span className="relative block">
             <Search size={16} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2" />
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search apps" className="pl-9" />
+            <input type="search" value={filters.q} onBlur={() => { editing.current = false; }}
+              onChange={(event) => {
+                change({ q: event.target.value }, editing.current);
+                editing.current = true;
+              }} placeholder="Search apps or workflows" className="pl-9" />
           </span>
         </label>
         <label className="app-gallery-field">
           <span>Category</span>
-          <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            <option value="all">All categories</option>
-            {appCategories.map((item) => <option key={item}>{item}</option>)}
+          <select value={filters.category} onChange={(event) => change({ category: event.target.value })}>
+            <option value="">All categories</option>
+            {appCategories.map((item) => <option key={item} value={filterKey(item)}>{item}</option>)}
+          </select>
+        </label>
+        <label className="app-gallery-field">
+          <span>Collection</span>
+          <select value={filters.collection} onChange={(event) => change({ collection: event.target.value })}>
+            <option value="">Both collections</option>
+            {collections.map((item) => <option key={item} value={filterKey(item)}>{item}</option>)}
           </select>
         </label>
       </div>
-      <p className="my-5 text-sm text-[var(--text-secondary)]" role="status">{results.length} {results.length === 1 ? "app" : "apps"}</p>
+      <div className="my-4 flex min-h-11 items-center gap-4">
+        <p className="text-sm text-[var(--text-secondary)]" role="status">{results.length} of {apps.length} prototypes</p>
+        {query && <button type="button" className="btn-secondary px-3 py-2" onClick={() => change({ q: "", category: "", collection: "" })}><RotateCcw size={14} aria-hidden="true" /> Clear filters</button>}
+      </div>
       {results.length ? (
         <div className="app-grid" id="app-gallery-results">
-          {results.map((app) => <AppCard key={app.slug} app={app} />)}
+          {results.map((app) => <AppCard key={app.slug} app={app} query={query} />)}
         </div>
       ) : (
         <div className="border-y border-[var(--border-primary)] py-8">
           <p>No apps match these filters.</p>
-          <button type="button" className="btn-secondary mt-4 px-4 py-2" onClick={reset}>Clear filters</button>
         </div>
       )}
     </>

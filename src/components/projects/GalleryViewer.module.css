@@ -1,0 +1,46 @@
+.viewer {
+  margin: auto;
+  width: min(76rem, calc(100% - 1.5rem));
+  max-height: 95dvh;
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+  background: var(--surface-primary);
+}
+.viewer::backdrop { background: rgb(0 0 0 / 85%); }
+.panel { display: grid; gap: .65rem; padding: 1rem; }
+.header, .controls { display: flex; align-items: center; gap: .5rem; }
+.header { justify-content: space-between; }
+.header h3 { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.panel button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.panel button:hover { border-color: var(--border-hover); }
+.panel button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.panel :is(button, .viewport):focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.panel svg { width: 1.15rem; height: 1.15rem; }
+.controls output { min-width: 3.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+.viewport {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 65dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #090d0e;
+  user-select: none;
+}
+.viewport[data-zoomed="true"] { cursor: grab; }
+.viewport[data-zoomed="true"]:active { cursor: grabbing; }
+.stage { position: relative; pointer-events: none; }
+.panel p { color: var(--text-secondary); font-size: .9rem; line-height: 1.5; }

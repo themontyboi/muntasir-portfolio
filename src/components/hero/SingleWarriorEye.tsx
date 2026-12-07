@@ -16,226 +16,87 @@ export function SingleWarriorEye() {
       return;
     }
 
-    const rootElement = root;
-    const eyeElement = eye;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarseQuery = window.matchMedia("(pointer: coarse)");
-    const timeouts = new Set<number>();
-    let animationFrame = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let isPointerActive = false;
-    let isIdleActive = false;
+    const pref = matchMedia("(prefers-reduced-motion: reduce)");
+    const html = document.documentElement;
+    let visible = false;
+    let running = false;
+    let frame = 0;
+    let blinkTimer = 0;
+    let lidTimer = 0;
+    let idleTimer = 0;
+    let x = 0, y = 0, tx = 0, ty = 0;
 
-    const clearAllTimeouts = () => {
-      timeouts.forEach((timeout) => window.clearTimeout(timeout));
-      timeouts.clear();
+    const draw = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      root.style.setProperty("--look-x", `${x.toFixed(2)}px`);
+      root.style.setProperty("--look-y", `${y.toFixed(2)}px`);
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.06 ? requestAnimationFrame(draw) : 0;
     };
-
-    const scheduleTimeout = (callback: () => void, delay: number) => {
-      const timeout = window.setTimeout(() => {
-        timeouts.delete(timeout);
-        callback();
+    const look = (nextX: number, nextY: number) => {
+      tx = nextX;
+      ty = nextY;
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const scheduleIdle = (delay: number) => {
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        const direction = Math.random() < 0.5 ? -1 : 1;
+        look(direction * (5 + Math.random() * 5), Math.random() * 4 - 2);
+        idleTimer = window.setTimeout(() => {
+          look(0, 0);
+          scheduleIdle(2200 + Math.random() * 2400);
+        }, 650 + Math.random() * 550);
       }, delay);
-      timeouts.add(timeout);
-      return timeout;
     };
-
-    function getGazeLimits() {
-      const styles = window.getComputedStyle(rootElement);
-      const x = Number.parseFloat(styles.getPropertyValue("--look-max-x"));
-      const y = Number.parseFloat(styles.getPropertyValue("--look-max-y"));
-
-      return {
-        x: Number.isFinite(x) ? x : 22,
-        y: Number.isFinite(y) ? y : 10,
-      };
-    }
-
-    function requestRender() {
-      if (!animationFrame && !motionQuery.matches) {
-        animationFrame = window.requestAnimationFrame(render);
-      }
-    }
-
-    function setTarget(x: number, y: number) {
-      const limits = getGazeLimits();
-      targetX = clamp(x, -limits.x, limits.x);
-      targetY = clamp(y, -limits.y, limits.y);
-      requestRender();
-    }
-
-    function render() {
-      currentX += (targetX - currentX) * 0.11;
-      currentY += (targetY - currentY) * 0.11;
-      rootElement.style.setProperty("--look-x", `${currentX.toFixed(2)}px`);
-      rootElement.style.setProperty("--look-y", `${currentY.toFixed(2)}px`);
-
-      if (
-        (isPointerActive || isIdleActive) ||
-        Math.abs(targetX - currentX) > 0.06 ||
-        Math.abs(targetY - currentY) > 0.06
-      ) {
-        animationFrame = window.requestAnimationFrame(render);
-      } else {
-        animationFrame = 0;
-      }
-    }
-
-    function resetGaze() {
-      isPointerActive = false;
-      setTarget(0, 0);
-    }
-
-    function updatePointerGaze(event: PointerEvent) {
-      if (motionQuery.matches || coarseQuery.matches || event.pointerType === "touch") {
-        return;
-      }
-
-      const limits = getGazeLimits();
-      const bounds = eyeElement.getBoundingClientRect();
-      const centerX = bounds.left + bounds.width / 2;
-      const centerY = bounds.top + bounds.height / 2;
-      const deltaX = event.clientX - centerX;
-      const deltaY = event.clientY - centerY;
-      const distance = Math.hypot(deltaX, deltaY) || 1;
-
-      targetX = clamp(
-        (deltaX / distance) * Math.min(limits.x, Math.abs(deltaX) / 16),
-        -limits.x,
-        limits.x,
-      );
-      targetY = clamp(
-        (deltaY / distance) * Math.min(limits.y, Math.abs(deltaY) / 28),
-        -limits.y,
-        limits.y,
-      );
-      isPointerActive = true;
-      isIdleActive = false;
-      requestRender();
-    }
-
-    function blink() {
-      if (motionQuery.matches) {
-        return;
-      }
-
-      eyeElement.classList.add("is-blinking");
-      scheduleTimeout(() => eyeElement.classList.remove("is-blinking"), 190);
-    }
-
-    function scheduleBlink() {
-      if (motionQuery.matches) {
-        return;
-      }
-
-      scheduleTimeout(() => {
-        blink();
-        if (Math.random() < 0.13) {
-          scheduleTimeout(blink, 120 + Math.random() * 100);
-        }
-        scheduleBlink();
-      }, 4000 + Math.random() * 5000);
-    }
-
-    function scheduleIdleGaze() {
-      if (motionQuery.matches || !coarseQuery.matches) {
-        return;
-      }
-
-      isIdleActive = true;
-      const choices = [
-        { x: 0, y: 0 },
-        { x: -10, y: 1 },
-        { x: 10, y: -1 },
-        { x: -5, y: -3 },
-        { x: 6, y: 2 },
-      ];
-      const next = choices[Math.floor(Math.random() * choices.length)];
-
-      scheduleTimeout(() => {
-        if (!isPointerActive) {
-          setTarget(next.x, next.y);
-        }
-        scheduleTimeout(() => {
-          if (!isPointerActive) {
-            setTarget(0, 0);
-          }
-          scheduleIdleGaze();
-        }, 500 + Math.random() * 400);
-      }, 3000 + Math.random() * 3000);
-    }
-
-    function handleTouch(event: PointerEvent) {
-      if (motionQuery.matches || event.pointerType !== "touch") {
-        return;
-      }
-
-      const limits = getGazeLimits();
-      const bounds = eyeElement.getBoundingClientRect();
-      const centerX = bounds.left + bounds.width / 2;
-      const centerY = bounds.top + bounds.height / 2;
-      const deltaX = event.clientX - centerX;
-      const deltaY = event.clientY - centerY;
-      const distance = Math.hypot(deltaX, deltaY) || 1;
-
-      isPointerActive = true;
-      setTarget(
-        (deltaX / distance) * Math.min(limits.x * 0.78, Math.abs(deltaX) / 18),
-        (deltaY / distance) * Math.min(limits.y * 0.68, Math.abs(deltaY) / 34),
-      );
-
-      scheduleTimeout(() => {
-        isPointerActive = false;
-        setTarget(0, 0);
-        scheduleIdleGaze();
-      }, 1500);
-    }
-
-    function handleMotionChange() {
-      clearAllTimeouts();
-      isPointerActive = false;
-      isIdleActive = false;
-      currentX = 0;
-      currentY = 0;
-      targetX = 0;
-      targetY = 0;
-      rootElement.style.setProperty("--look-x", "0px");
-      rootElement.style.setProperty("--look-y", "0px");
-      eyeElement.classList.remove("is-blinking");
-
-      if (!motionQuery.matches) {
-        scheduleTimeout(scheduleBlink, 2500 + Math.random() * 2500);
-        scheduleIdleGaze();
-      }
-    }
-
-    window.addEventListener("pointermove", updatePointerGaze, { passive: true });
-    window.addEventListener("pointerleave", resetGaze);
-    window.addEventListener("blur", resetGaze);
-    rootElement.addEventListener("pointerdown", handleTouch, { passive: true });
-    motionQuery.addEventListener("change", handleMotionChange);
-    coarseQuery.addEventListener("change", handleMotionChange);
-
-    if (!motionQuery.matches) {
-      scheduleTimeout(scheduleBlink, 2500 + Math.random() * 2500);
-      scheduleIdleGaze();
-    }
-
+    const blink = () => {
+      eye.classList.add("is-blinking");
+      lidTimer = window.setTimeout(() => eye.classList.remove("is-blinking"), 145);
+      blinkTimer = window.setTimeout(blink, 3600 + Math.random() * 3400);
+    };
+    const follow = (e: PointerEvent) => {
+      if (!running || (e.type === "pointermove" && e.pointerType === "touch")) return;
+      const rect = eye.getBoundingClientRect();
+      const style = getComputedStyle(root);
+      const limitX = parseFloat(style.getPropertyValue("--look-max-x")) || 14;
+      const limitY = parseFloat(style.getPropertyValue("--look-max-y")) || 7;
+      look(clamp((e.clientX - rect.left - rect.width / 2) / 18, -limitX, limitX),
+        clamp((e.clientY - rect.top - rect.height / 2) / 24, -limitY, limitY));
+      scheduleIdle(1900);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      clearTimeout(idleTimer);
+      clearTimeout(blinkTimer);
+      clearTimeout(lidTimer);
+      eye.classList.remove("is-blinking");
+    };
+    const sync = () => {
+      const allowed = visible && !document.hidden && !pref.matches && !html.hasAttribute("data-motion-paused");
+      if (allowed === running) return;
+      if (!allowed) { stop(); return; }
+      running = true;
+      scheduleIdle(1200);
+      blinkTimer = window.setTimeout(blink, 2000 + Math.random() * 1100);
+    };
+    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
+    const motion = new MutationObserver(sync);
+    visibility.observe(root);
+    motion.observe(html, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    document.addEventListener("visibilitychange", sync);
+    pref.addEventListener("change", sync);
+    window.addEventListener("pointermove", follow, { passive: true });
+    root.addEventListener("pointerdown", follow, { passive: true });
     return () => {
-      clearAllTimeouts();
-      window.removeEventListener("pointermove", updatePointerGaze);
-      window.removeEventListener("pointerleave", resetGaze);
-      window.removeEventListener("blur", resetGaze);
-      rootElement.removeEventListener("pointerdown", handleTouch);
-      motionQuery.removeEventListener("change", handleMotionChange);
-      coarseQuery.removeEventListener("change", handleMotionChange);
-
-      if (animationFrame) {
-        window.cancelAnimationFrame(animationFrame);
-      }
+      stop();
+      visibility.disconnect();
+      motion.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      pref.removeEventListener("change", sync);
+      window.removeEventListener("pointermove", follow);
+      root.removeEventListener("pointerdown", follow);
     };
   }, []);
 

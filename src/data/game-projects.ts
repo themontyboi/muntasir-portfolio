@@ -1,6 +1,37 @@
 import type { Project } from "@/types/portfolio";
 
-export const recentGameProjects: Project[] = [
+type ExhibitGame = Project & {
+  recording: NonNullable<Project["recording"]>;
+  preview: { src: string; alt: string; discipline: string };
+};
+
+export const gameProjects: ExhibitGame[] = [
+  {
+    title: "Abyss Bond",
+    slug: "abyss-bond",
+    category: "Unity Gameplay Prototype",
+    description: "A third-person Unity test arena for movement, camera tracking, combat interactions and companion behaviour.",
+    longDescription: "Abyss Bond brings the player controller, camera and companion into a single test arena. Keeping the environment simple makes changes to movement and framing easier to see during combat experiments.",
+    technologies: ["Unity 6", "C#", "URP", "New Input System"],
+    status: "Personal gameplay prototype",
+    image: "/projects/abyss-bond/gameplay-poster.webp",
+    previewAlt: "Third-person gameplay capture from the Abyss Bond test arena",
+    imageFallback: "Abyss Bond gameplay capture",
+    preview: {
+      src: "/projects/abyss-bond/gameplay-loop.mp4",
+      alt: "A third-person character turns and moves alongside a companion in the test arena.",
+      discipline: "Character systems",
+    },
+    recording: {
+      src: "/projects/abyss-bond/gameplay.mp4",
+      poster: "/projects/abyss-bond/gameplay-poster.webp",
+      caption: "Third-person movement and combat tests in the Unity prototype.",
+    },
+    githubUrl: null,
+    liveUrl: null,
+    featured: true,
+    comingSoon: false,
+  },
   {
     title: "Fuze Frenzy",
     slug: "fuze-frenzy",
@@ -12,6 +43,16 @@ export const recentGameProjects: Project[] = [
     image: "/projects/fuze-frenzy/harbour-dispatch.jpg",
     previewAlt: "Fuze Frenzy Harbour Works dispatch station with both contestants on separate platforms",
     imageFallback: "Harbour Works playtest",
+    preview: {
+      src: "/projects/fuze-frenzy/harbour-works-loop.mp4",
+      alt: "Two contestants occupy opposite harbour lanes while a sweeper crosses their route.",
+      discipline: "Co-op platforming",
+    },
+    recording: {
+      src: "/projects/fuze-frenzy/harbour-works.mp4",
+      poster: "/projects/fuze-frenzy/harbour-works-poster.webp",
+      caption: "A local Harbour Works playtest from the contestant's lane.",
+    },
     githubUrl: null,
     liveUrl: null,
     featured: true,
@@ -34,6 +75,16 @@ export const recentGameProjects: Project[] = [
     image: "/projects/survive-mamagaga/world-slow.png",
     previewAlt: "Mamagaga faces the player with the orange World Slow cue visible at its shoulder",
     imageFallback: "Stage 1 combat lab",
+    preview: {
+      src: "/projects/survive-mamagaga/stage-1-combat-loop.mp4",
+      alt: "A bright orange attack ring expands between combatants in the boss arena.",
+      discipline: "Boss combat",
+    },
+    recording: {
+      src: "/projects/survive-mamagaga/stage-1-combat.mp4",
+      poster: "/projects/survive-mamagaga/stage-1-combat-poster.webp",
+      caption: "Stage 1 combat review: overlapping boss cues in the Ability Hub.",
+    },
     githubUrl: null,
     liveUrl: null,
     featured: true,
@@ -46,3 +97,8 @@ export const recentGameProjects: Project[] = [
     ],
   },
 ];
+
+// Lead with Harbour Works; the smaller Abyss Bond capture suits the secondary panel.
+export const exhibitGames = ["fuze-frenzy", "survive-mamagaga", "abyss-bond"].map(
+  slug => gameProjects.find(game => game.slug === slug)!,
+);

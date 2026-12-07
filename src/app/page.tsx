@@ -1,15 +1,11 @@
-import { About } from "@/components/sections/About";
-import { CareerFocus } from "@/components/sections/CareerFocus";
-import { Certificates } from "@/components/sections/Certificates";
+import { EngineeringProcess } from "@/components/studio/EngineeringProcess";
+import { ProfessionalBackground } from "@/components/sections/ProfessionalBackground";
 import { Contact } from "@/components/sections/Contact";
-import { Education } from "@/components/sections/Education";
-import { Experience } from "@/components/sections/Experience";
-import { FeaturedApps } from "@/components/sections/FeaturedApps";
+import { StudioHome } from "@/components/studio/StudioHome";
 import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
-import { Skills } from "@/components/sections/Skills";
 import { siteConfig } from "@/data/portfolio";
-import { getPortfolioProjects } from "@/lib/project-gallery";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const personJsonLd = {
@@ -54,14 +50,9 @@ export default function Home() {
       />
       <main id="main-content">
         <Hero />
-        <FeaturedApps />
-        <Projects projects={getPortfolioProjects()} />
-        <About />
-        <CareerFocus />
-        <Skills />
-        <Education />
-        <Certificates />
-        <Experience />
+        <StudioHome />
+        <EngineeringProcess />
+        <ProfessionalBackground />
         <Contact />
       </main>
     </>

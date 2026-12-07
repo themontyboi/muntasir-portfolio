@@ -1,0 +1,4 @@
+.frame { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: #0a100f; }
+.frame img, .frame video { object-fit: contain; }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.frame video[data-playing] { opacity: 1; }

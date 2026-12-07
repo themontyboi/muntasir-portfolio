@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { useState } from "react";
+import { GalleryViewer } from "./GalleryViewer";
 import type { ProjectEvidenceImage } from "@/types/portfolio";
 
 type ProjectGalleryProps = {
@@ -15,21 +16,7 @@ type ProjectGalleryProps = {
 
 export function ProjectGallery({ images, projectTitle, heading = "Screenshot gallery", tall = false, onEnlarge }: ProjectGalleryProps) {
   const [index, setIndex] = useState(0);
-  const [enlarged, setEnlarged] = useState<ProjectEvidenceImage | null>(null);
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const titleId = useId();
-
-  useEffect(() => {
-    if (!enlarged || !dialogRef.current) return;
-    const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialog.showModal();
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [enlarged]);
+  const [enlarged, setEnlarged] = useState<{ image: ProjectEvidenceImage; trigger: HTMLButtonElement } | null>(null);
 
   if (!images.length) return null;
   const current = images[index];
@@ -63,10 +50,12 @@ export function ProjectGallery({ images, projectTitle, heading = "Screenshot gal
       <button
         type="button"
         className={`gallery-main-image relative mt-4 block w-full max-h-[58vh] overflow-hidden border border-[var(--border-primary)] bg-[var(--surface-primary)] ${tall ? "aspect-[4/3]" : "aspect-video"}`}
-        aria-label={`Enlarge ${current.title ?? "project screenshot"}`}
-        onClick={(event) => onEnlarge ? onEnlarge(current, event.currentTarget) : setEnlarged(current)}
+        aria-label={`Enlarge ${current.title ?? current.alt}`}
+        aria-haspopup="dialog"
+        onClick={(event) => onEnlarge ? onEnlarge(current, event.currentTarget) : setEnlarged({ image: current, trigger: event.currentTarget })}
       >
         <Image src={current.src} alt={current.alt} fill sizes="(min-width: 1024px) 64rem, 100vw" className="object-contain" />
+        <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-sm bg-black/80 p-2 text-white"><Maximize2 size={16} /></span>
       </button>
       <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]" role="status" aria-live="polite" aria-atomic="true">
         <span className="font-medium text-[var(--text-primary)]">{index + 1} / {images.length}. </span>
@@ -89,30 +78,7 @@ export function ProjectGallery({ images, projectTitle, heading = "Screenshot gal
           </button>
         ))}
       </div>
-      {!onEnlarge ? (
-        <dialog
-          ref={dialogRef}
-          className="gothic-modal image-lightbox"
-          aria-labelledby={titleId}
-          onCancel={(event) => { event.preventDefault(); setEnlarged(null); }}
-          onClick={(event) => { if (event.target === event.currentTarget) setEnlarged(null); }}
-        >
-          {enlarged ? (
-            <>
-              <div className="mb-4 flex items-start justify-between gap-4">
-                <h3 id={titleId} className="display-heading text-xl font-semibold">{enlarged.title ?? "Project screenshot"}</h3>
-                <button type="button" className="icon-control size-10" aria-label="Close screenshot" onClick={() => setEnlarged(null)}>
-                  <X size={18} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="relative aspect-[4/3] max-h-[72vh] w-full bg-black">
-                <Image src={enlarged.src} alt={enlarged.alt} fill sizes="100vw" className="object-contain" />
-              </div>
-              <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">{enlarged.caption}</p>
-            </>
-          ) : null}
-        </dialog>
-      ) : null}
+      {enlarged && <GalleryViewer {...enlarged} projectTitle={projectTitle} dismiss={() => setEnlarged(null)} />}
     </div>
   );
 }
