@@ -4,17 +4,17 @@ A Next.js portfolio for a Melbourne-based Bachelor of Cybersecurity student buil
 
 ## Current Experience
 
-- Gothic Green design with a responsive, CSS-built interactive eye.
-- An occasional CSS name glitch, with decorative layers hidden from assistive technology and a static reduced-motion mode.
+- Editorial portrait with a gesture-driven Three.js mascot, plus a static fallback for reduced motion and unsupported devices.
+- A scroll-driven Galaxy Watch5 gallery, laptop-based software selector and cinematic game reel. Visitors can pause motion or navigate manually.
 - An accessible resume modal opened from navigation or the hero. No downloadable PDF is required or linked.
 - Desk AI Tutor Lab Alpha as the first flagship project, with a dedicated case study at `/projects/desk-ai-tutor`.
 - Project screenshot carousels, keyboard controls and enlarged image views.
 - Academic security and forensics evidence galleries with accurate contribution and scope notes.
 - A 26-app prototype library at `/apps`, with URL-backed search, category and collection filters, and recordings loaded on request.
 - Five separate Studio V2 projects, each with interface captures, workflow video and scoped release evidence.
-- A cross-discipline directory at `/work` and a collection of security and university cases at `/cybersecurity`.
+- A searchable cross-discipline directory at `/work` and a collection of security and university cases at `/cybersecurity`.
 - Fuze Frenzy and Survive Mamagaga screenshot galleries from their local development builds.
-- `/games` collects gameplay captures, technical notes and project links for three development prototypes.
+- `/games` collects gameplay captures, technical notes and project links for four development prototypes.
 
 ## Stack
 
@@ -58,7 +58,7 @@ Check desktop, tablet, 390px and 320px layouts, keyboard navigation, modal focus
 - `public/projects/abyss-bond`: recorded gameplay media only.
 - `public/certificates`: verified course-certificate assets.
 
-The homepage retains the study-sessions screenshot as its flagship preview. The Desk AI Tutor case-study hero uses the source-aware study view. Both reference supplied public assets directly.
+The personal homepage lives in `src/components/personal`. Additional case studies are in `src/data/personal-work.ts`. The mascot, local typefaces, licences, preview clips and recordings live in `public/personal`. The separate greeneyed-studios project is not part of this Next.js app.
 
 Keep project claims grounded in actual work. The AI tutor is an experimental Windows PC-based Alpha; its test results are attributed to the supplied project brief. Keep implemented capabilities, reported tests and future work distinct. Do not add invented deployment links, dates, credentials, users or performance metrics.
 

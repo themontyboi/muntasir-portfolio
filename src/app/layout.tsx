@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 import "./studio.css";
 import { EmeraldParticles } from "@/components/studio/EmeraldParticles";
+import { PortfolioOnly } from "@/components/layout/PortfolioOnly";
 
 const portfolioTitle = "Muntasir Hasan | Cybersecurity, Local AI & Software Engineering";
 const portfolioDescription =
@@ -31,9 +32,6 @@ export const metadata: Metadata = {
     title: portfolioTitle,
     description: portfolioDescription,
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export const viewport: Viewport = {
@@ -48,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body>
         <a
           href="#main-content"
@@ -56,11 +54,15 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <EmeraldParticles />
-        <Header />
+        <PortfolioOnly>
+          <EmeraldParticles />
+          <Header />
+        </PortfolioOnly>
         {children}
-        <Footer />
-        <ResumeModal />
+        <PortfolioOnly>
+          <Footer />
+          <ResumeModal />
+        </PortfolioOnly>
       </body>
     </html>
   );

@@ -1,8 +1,8 @@
-import { EngineeringProcess } from "@/components/studio/EngineeringProcess";
 import { ProfessionalBackground } from "@/components/sections/ProfessionalBackground";
 import { Contact } from "@/components/sections/Contact";
-import { StudioHome } from "@/components/studio/StudioHome";
-import { Hero } from "@/components/sections/Hero";
+import { Opening, ProjectIndex, MoreSoftware, ProcessNotes } from "@/components/personal/Portfolio";
+import { Wrist, Cinema, Selected, ScrollEffects } from "@/components/personal/Exhibition";
+import "@/components/personal/portfolio.css";
 import { siteConfig } from "@/data/portfolio";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -48,11 +48,15 @@ export default function Home() {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <main id="main-content">
-        <Hero />
-        <StudioHome />
-        <EngineeringProcess />
+      <main id="main-content" className="personal">
+        <ScrollEffects />
+        <Opening />
+        <Wrist />
+        <Selected><MoreSoftware /></Selected>
+        <Cinema />
+        <ProjectIndex />
         <ProfessionalBackground />
+        <ProcessNotes />
         <Contact />
       </main>
     </>

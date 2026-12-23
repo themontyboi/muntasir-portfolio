@@ -8,6 +8,7 @@ import { navItems, siteConfig } from "@/data/portfolio";
 import { openResumeModal } from "@/lib/resume-modal";
 import "../hero/motion.css";
 import styles from "./Navigation.module.css";
+import "../personal/navigation.css";
 
 const motionKey = "greeneyed.motion-paused";
 
@@ -56,7 +57,8 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const desktopNavRef = useRef<HTMLDivElement>(null);
-  const isHomepage = usePathname() === "/";
+  const pathname = usePathname();
+  const isHomepage = pathname === "/";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -79,23 +81,21 @@ export function Header() {
   }, [isOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-primary)] bg-[rgba(5,8,6,0.84)] backdrop-blur-xl">
+    <header className={`mh-header ${isHomepage || pathname === "/work" || pathname === "/apps" ? "mh-home" : ""}`}>
       <nav
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label="Primary navigation"
       >
         <Link
           href={isHomepage ? "#top" : "/#top"}
-          className="group inline-flex items-center gap-3 rounded-full text-sm font-semibold text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+          aria-label={siteConfig.name + " home"}
+          className="mh-signature"
         >
-          <span className="grid size-9 place-items-center rounded-full border border-[rgba(154,132,80,0.45)] bg-[var(--accent-soft)] text-[var(--accent-primary)] shadow-[inset_0_0_0_1px_rgba(79,209,125,0.15)]">
-            MH
-          </span>
-          <span className="flex flex-col leading-tight">{siteConfig.name}<span className="text-xs font-normal text-[var(--text-secondary)]">Greeneyed Studio</span></span>
+          Mh.
         </Link>
 
-        <div ref={desktopNavRef} className="ml-auto hidden items-center gap-1 lg:flex">
-          {navItems.map((item) =>
+        <div ref={desktopNavRef} className="mh-links hidden items-center lg:flex">
+          {navItems.filter(item => item.href !== "#contact").map((item) =>
             item.action === "resume" ? (
               <button
                 key={item.label}
@@ -108,6 +108,7 @@ export function Header() {
             ) : (
               <Link
                 key={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 href={navigationHref(item.href!, isHomepage)}
                 className="rounded-full px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               >
@@ -117,7 +118,8 @@ export function Header() {
           )}
         </div>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-3">
+        <div className="mh-actions flex items-center gap-2">
+        <Link className="mh-contact" href={navigationHref("#contact", isHomepage)}>Get in touch <ArrowUpRight size={18} aria-hidden /></Link>
         <MotionToggle />
         <button
           ref={menuButtonRef}
@@ -154,7 +156,7 @@ export function Header() {
         }}>
         <div className={styles.inner}>
           <div className={styles.head}>
-            <span>Greeneyed Studio</span>
+            <span>{siteConfig.name}</span>
             <button type="button" aria-label="Close navigation menu" onClick={() => dialogRef.current?.close()}>
               <X size={22} aria-hidden="true" />
             </button>
@@ -168,7 +170,7 @@ export function Header() {
                     dialogRef.current?.close();
                     openResumeModal();
                   }}>{content}</button>
-                : <Link key={item.href} href={navigationHref(item.href!, isHomepage)} prefetch={false}
+                : <Link key={item.href} aria-current={pathname === item.href ? "page" : undefined} href={navigationHref(item.href!, isHomepage)} prefetch={false}
                     onClick={() => dialogRef.current?.close()}>{content}</Link>;
             })}
           </nav>

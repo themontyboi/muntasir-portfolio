@@ -1,53 +1,76 @@
-import { ArrowUpRight, FileText } from "lucide-react";
-import { certificates, education, experience, siteConfig } from "@/data/portfolio";
+import { ArrowUpRight, FileText, Plus } from "lucide-react";
+import Link from "next/link";
+import { practice, siteConfig } from "@/data/portfolio";
+import { Credentials } from "@/components/resume/Credentials";
+import { Toolkit } from "@/components/resume/Toolkit";
 import { ResumeButton } from "@/components/ui/ResumeButton";
+import { StudioLink } from "@/components/ui/StudioLink";
 import styles from "./ProfessionalBackground.module.css";
-
-const practice = [
-  ["Software", "Python, C#, TypeScript, React and Unity"],
-  ["Local AI", "Ollama, FastAPI, document retrieval and speech interfaces"],
-  ["Security labs", "Network analysis with Wireshark and disk forensics with Autopsy"],
-  ["Infrastructure labs", "Kubernetes, Prometheus and Grafana"],
-] as const;
 
 export function ProfessionalBackground() {
   return (
-    <section id="about" aria-labelledby="background-title" className={styles.background}>
-      <header className={styles.intro}>
-        <p className={styles.kicker}>{siteConfig.shortLocation}</p>
-        <h2 id="background-title">Professional background</h2>
-        <p>I study cybersecurity and build local AI tools, web applications and games.
-          My career interests are software engineering, security operations and technical support.</p>
-        <ResumeButton className={styles.action}><FileText size={17} aria-hidden="true" /> View résumé</ResumeButton>
-      </header>
-      <div className={styles.facts}>
+    <section
+      id="about"
+      aria-labelledby="background-title"
+      className={styles.background}
+    >
+      <div className={styles.profile}>
+        <header className={styles.intro}>
+          <p className={styles.kicker}>About me / {siteConfig.shortLocation}</p>
+          <h2 id="background-title">
+            Behind the <em>work.</em>
+          </h2>
+          <strong>{siteConfig.studioRole}</strong>
+          <p>
+            I build software for screens as small as a watch face and as large
+            as a shared classroom wall.
+          </p>
+          <p>
+            I’m studying cybersecurity in Melbourne. I’m interested in software
+            engineering, security operations and technical support.
+          </p>
+          <div className={styles.actions}>
+            <ResumeButton className={styles.action}>
+              <FileText size={18} aria-hidden /> View résumé
+            </ResumeButton>
+            <StudioLink />
+          </div>
+        </header>
         <section id="professional-profile" aria-labelledby="skills">
-          <h3 id="skills">Technical skills</h3>
-          <dl>{practice.map(([area, detail]) => <div key={area}><dt>{area}</dt><dd>{detail}</dd></div>)}</dl>
-        </section>
-        <section id="academic-profile" aria-labelledby="education">
-          <h3 id="education">Education</h3>
-          <dl>{education.map((item) => <div key={item.institution}><dt>{item.status}</dt><dd>{item.institution}</dd></div>)}</dl>
-        </section>
-        <section id="employment-profile" aria-labelledby="experience">
-          <h3 id="experience">Experience</h3>
-          <dl>{experience.map((item) => <div key={item.role}>
-            <dt>{item.role}</dt>
-            <dd>{[item.employer, item.location, item.dates].filter(Boolean).join(" · ")}</dd>
-            {item.supportingLabel && <dd>{item.supportingLabel}</dd>}
-          </div>)}</dl>
-        </section>
-        <section aria-labelledby="certificates">
-          <h3 id="certificates">Course certificates</h3>
-          <dl>{certificates.map((item) => <div key={item.title}>
-            <dt>{item.title}</dt>
-            <dd>{[item.provider, item.issueDate, item.courseLength].filter(Boolean).join(" · ")}</dd>
-            {(item.credentialUrl || item.image) && <dd><a className={styles.action} href={item.credentialUrl || item.image!}>
-              View certificate <ArrowUpRight size={15} aria-hidden="true" />
-            </a></dd>}
-          </div>)}</dl>
+          <h3 id="skills" className={styles.kicker}>
+            Technical skills &amp; project experience
+          </h3>
+          {practice.map(({ title, tools, examples }, i) => (
+            <details key={title}>
+              <summary>
+                <span className={styles.number}>0{i + 1}</span>
+                <span>
+                  {title}
+                  <small>{tools.join(" · ")}</small>
+                </span>
+                <Plus size={22} aria-hidden />
+              </summary>
+              <div className={styles.examples}>
+                {examples.map((item) => (
+                  <article key={item.slug}>
+                    <Link href={"/projects/" + item.slug}>
+                      {item.name} <ArrowUpRight size={16} aria-hidden />
+                    </Link>
+                    <p>{item.work}</p>
+                  </article>
+                ))}
+              </div>
+            </details>
+          ))}
         </section>
       </div>
+      <details className={styles.toolkit} id="toolkit">
+        <summary>
+          Languages &amp; software tools <Plus size={24} aria-hidden />
+        </summary>
+        <Toolkit />
+      </details>
+      <Credentials />
     </section>
   );
 }

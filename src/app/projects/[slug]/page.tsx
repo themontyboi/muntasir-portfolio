@@ -33,7 +33,7 @@ export default async function CasePage({ params }: Props) {
           : "/work";
   const gallery = p.gallery.length
     ? p.gallery
-    : p.image
+    : p.image && !p.video
       ? [
           {
             src: p.image,
@@ -61,13 +61,6 @@ export default async function CasePage({ params }: Props) {
           <span>{p.technologies.join(" · ")}</span>
         </div>
       </header>
-      {gallery.length > 0 && (
-        <ProjectGallery
-          projectTitle={p.title}
-          images={gallery}
-          heading="Visual evidence"
-        />
-      )}
       {p.video && (
         <section className="my-8">
           <h2 className="collection-subtitle">
@@ -82,6 +75,17 @@ export default async function CasePage({ params }: Props) {
           />
         </section>
       )}
+      {p.slug === "survive-mamagaga" && (
+        <section className="my-8">
+          <h2 className="collection-subtitle">Character laboratories</h2>
+          <WorkflowPlayer title="Larry, Joe, Yola and Pike" poster="/personal/mama.jpg" src="/personal/labs.mp4" kind="gameplay" />
+        </section>
+      )}
+      {gallery.length > 0 && (
+        <ProjectGallery projectTitle={p.title} images={gallery} heading="Visual evidence" />
+      )}
+      {p.slug==="fuze-designer" && <Link href="/projects/fuze-frenzy" className="studio-action">See Fuze Frenzy gameplay</Link>}
+      {p.slug==="fuze-frenzy" && <Link href="/projects/fuze-designer" className="studio-action">Explore the level editor</Link>}
       <section className="case-body">
         <h2>
           {p.group === "University"

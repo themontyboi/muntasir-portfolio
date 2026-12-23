@@ -1,5 +1,6 @@
 import "server-only";
 import { studioV2 } from "@/data/studio-v2";
+import { personalWork } from "@/data/personal-work";
 import { gameProjects } from "@/data/game-projects";
 import { universityCases } from "@/data/university";
 import { showcaseApps, appMedia } from "@/data/app-showcase";
@@ -57,10 +58,11 @@ export function works(): Work[] {
     contribution: p.contributionNote,
     github: p.githubUrl ?? undefined,
     live: p.liveUrl ?? undefined,
-    video: gameProjects.find((g) => g.slug === p.slug)?.recording?.src,
+    video: p.recording?.src,
   }));
   return [
     ...legacy,
+    ...personalWork,
     ...studioV2.map((p) => ({ ...p, group: "Studio" as const })),
     ...universityCases.map((p) => ({
       ...p,

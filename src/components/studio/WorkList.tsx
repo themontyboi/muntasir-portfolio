@@ -31,6 +31,8 @@ export function WorkList({ rows, compact = false, offset = 0 }: {
               <div>
                 <span className={styles.category}>{project.category}</span>
                 <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                {project.stack && <small>{project.stack}</small>}
               </div>
               <ArrowUpRight size={18} aria-hidden="true" />
             </div>

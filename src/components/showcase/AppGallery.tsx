@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import { catalogueFilters, collections, filterKey, filterQuery } from "./catalogue-filters";
 import { AppCard } from "@/components/showcase/AppCard";
+import { ViewSwitch } from "@/components/studio/ViewSwitch";
 import { appCategories, type ShowcaseApp } from "@/data/app-showcase";
 
 export function AppGallery({ apps }: { apps: ShowcaseApp[] }) {
@@ -54,9 +55,10 @@ export function AppGallery({ apps }: { apps: ShowcaseApp[] }) {
           </select>
         </label>
       </div>
-      <div className="my-4 flex min-h-11 items-center gap-4">
+      <div className="my-5 flex flex-wrap min-h-11 items-center gap-3">
         <p className="text-sm text-[var(--text-secondary)]" role="status">{results.length} of {apps.length} prototypes</p>
-        {query && <button type="button" className="btn-secondary px-3 py-2" onClick={() => change({ q: "", category: "", collection: "" })}><RotateCcw size={14} aria-hidden="true" /> Clear filters</button>}
+        {query && <button type="button" className="flex items-center gap-2 text-sm cursor-pointer underline min-h-11" onClick={() => change({ q: "", category: "", collection: "" })}><RotateCcw size={14} aria-hidden="true" /> Clear filters</button>}
+        <ViewSwitch/>
       </div>
       {results.length ? (
         <div className="app-grid" id="app-gallery-results">

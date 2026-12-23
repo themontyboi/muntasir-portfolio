@@ -48,8 +48,8 @@ export function getPortfolioProjects(): Project[] {
 
   return projects.map((project) => project.slug === "desk-ai-tutor" ? {
     ...project,
-    image: gallery[0]?.src ?? null,
-    previewAlt: gallery[0]?.alt,
+    image: "/personal/desk.jpg",
+    previewAlt: "Desk AI Tutor study sessions and subject illustrations",
     detailsGallery: gallery,
   } : project);
 }

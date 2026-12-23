@@ -35,6 +35,7 @@ export function AppCard({ app, lead = false, query = "" }: { app: ShowcaseApp; l
         <div className="app-card-body">
           <p className="section-label text-xs font-semibold uppercase">{app.category}</p>
           <h3 className="display-heading mt-2 text-xl font-semibold sm:text-2xl">{app.title}</h3>
+          <p className="app-brief hidden">{app.description}</p>
           <ArrowUpRight aria-hidden="true" className="app-card-arrow" size={18} />
         </div>
       </Link>

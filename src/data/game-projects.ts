@@ -7,6 +7,22 @@ type ExhibitGame = Project & {
 
 export const gameProjects: ExhibitGame[] = [
   {
+    slug:"tidemark",
+    title:"Tidemark",
+    category:"Unity cooperative adventure",
+    description:"Two lighthouse keepers restore a harbour crossing by operating locks, opening paths for one another and guiding a boat home.",
+    longDescription:"I built the sequence around switching responsibilities. Turning a wheel raises one platform and lowers the other. In Bell Bridges, a partner can repair the route or let the second player risk the jump. On the water, the pair trade steering and signalling duties.",
+    technologies:["Unity","C#","Local co-op","Dynamic split screen"],
+    status:"Playable Windows prototype",
+    image:"/personal/tide-still.jpg",
+    previewAlt:"The lighthouse over the harbour in Tidemark",
+    imageFallback:"Tidemark gameplay",
+    preview:{src:"/personal/tide-loop.mp4", alt:"The beacon lights up at the end of the crossing",discipline:"Co-op adventure"},
+    recording:{src:"/personal/tide.mp4",poster:"/personal/tide-still.jpg",caption:"A recorded playthrough of the connected harbour prototype."},
+    githubUrl:null, liveUrl:null, featured:true, comingSoon:false,
+    developmentNote:"The camera switches between shared and split views. Recovery can restore one player without resetting both. Automated route checks do not replace two-person playtesting.",
+  },
+  {
     title: "Abyss Bond",
     slug: "abyss-bond",
     category: "Unity Gameplay Prototype",
@@ -44,20 +60,20 @@ export const gameProjects: ExhibitGame[] = [
     previewAlt: "Fuze Frenzy Harbour Works dispatch station with both contestants on separate platforms",
     imageFallback: "Harbour Works playtest",
     preview: {
-      src: "/projects/fuze-frenzy/harbour-works-loop.mp4",
-      alt: "Two contestants occupy opposite harbour lanes while a sweeper crosses their route.",
+      src: "/personal/fuze-loop.mp4",
+      alt: "A runner tackles an obstacle course while the partner carries the core.",
       discipline: "Co-op platforming",
     },
     recording: {
-      src: "/projects/fuze-frenzy/harbour-works.mp4",
-      poster: "/projects/fuze-frenzy/harbour-works-poster.webp",
-      caption: "A local Harbour Works playtest from the contestant's lane.",
+      src: "/personal/fuze.mp4",
+      poster: "/personal/fuze-still.jpg",
+      caption: "A gameplay demonstration across relay courses. Earlier Harbour Works captures follow.",
     },
     githubUrl: null,
     liveUrl: null,
     featured: true,
     comingSoon: false,
-    developmentNote: "Playtest evidence comes from local Studio review builds. Physical-phone performance and the Lift 6B stall case remain open.",
+    developmentNote: "I integrated 56 revised layouts into a 73-record atlas. The Studio build constructed 60 campaign courses, but scripted demos only completed 15 distinct courses. Multiplayer timing and physical-device playtesting remain open.",
     detailsGallery: [
       { src: "/projects/fuze-frenzy/harbour-dispatch.jpg", title: "Harbour Works dispatch", alt: "A player waits at a latched dispatch console while Relay occupies the opposite lane", caption: "Harbour Works joins the dispatch control, receiving positions and fuse readout in one gameplay view." },
       { src: "/projects/fuze-frenzy/harbour-sweeper.jpg", title: "Sweeper machinery", alt: "Fuze Frenzy Harbour Works sweeper machinery and marked obstacle lanes", caption: "The Harbour Works pass gives the moving hazards and safe lanes more distinct silhouettes." },
@@ -71,25 +87,25 @@ export const gameProjects: ExhibitGame[] = [
     description: "A boss-combat prototype exploring readable attack cues, character abilities and overlapping effects in a shared combat lab.",
     longDescription: "The P4.6.2 Stage 1 pass improved projectile release and impact feedback, made Echo Army ownership easier to see and gave World Slow a compact indicator beside the boss. The existing Ability Hub let the same gameplay scenarios be compared before and after changes using matched game-camera captures.",
     technologies: ["Unity 6", "C#", "Photon Fusion", "Combat VFX", "Gameplay Testing"],
-    status: "In development / Stage 1 combat prototype",
+    status: "Blackout / Playable prototype",
     image: "/projects/survive-mamagaga/world-slow.png",
     previewAlt: "Mamagaga faces the player with the orange World Slow cue visible at its shoulder",
     imageFallback: "Stage 1 combat lab",
     preview: {
-      src: "/projects/survive-mamagaga/stage-1-combat-loop.mp4",
-      alt: "A bright orange attack ring expands between combatants in the boss arena.",
+      src: "/personal/mama-loop.mp4",
+      alt: "Four characters confront the boss in a night market.",
       discipline: "Boss combat",
     },
     recording: {
-      src: "/projects/survive-mamagaga/stage-1-combat.mp4",
-      poster: "/projects/survive-mamagaga/stage-1-combat-poster.webp",
-      caption: "Stage 1 combat review: overlapping boss cues in the Ability Hub.",
+      src: "/personal/chase.mp4",
+      poster: "/personal/mama.jpg",
+      caption: "Blackout gameplay. The project notes include separate character lab demonstrations.",
     },
     githubUrl: null,
     liveUrl: null,
     featured: true,
     comingSoon: false,
-    developmentNote: "The Stage 1 handoff records local verification of all 16 abilities and four fresh Fusion host runs. Independent four-client rendering and human playtest feedback remain open.",
+    developmentNote: "For Blackout I isolated Larry’s movement, Joe’s artillery, Yola’s support abilities and Pike’s mobility in separate character labs. Multiplayer checks ran in four processes on one computer. Independent physical devices, latency behaviour and human playtesting remain open.",
     detailsGallery: [
       { src: "/projects/survive-mamagaga/world-slow.png", title: "World Slow", alt: "The boss displays an orange shoulder indicator while facing the player in the combat lab", caption: "World Slow uses a shoulder-level cue so the floor remains available for attack telegraphs." },
       { src: "/projects/survive-mamagaga/projectile-comparison.jpg", title: "Projectile readability", alt: "Before-and-after gameplay frames comparing Larry's projectile release, travel and impact", caption: "Matched lab frames compare the clearer projectile and hit feedback with the earlier build." },
@@ -98,7 +114,6 @@ export const gameProjects: ExhibitGame[] = [
   },
 ];
 
-// Lead with Harbour Works; the smaller Abyss Bond capture suits the secondary panel.
-export const exhibitGames = ["fuze-frenzy", "survive-mamagaga", "abyss-bond"].map(
+export const exhibitGames = ["tidemark", "fuze-frenzy", "survive-mamagaga", "abyss-bond"].map(
   slug => gameProjects.find(game => game.slug === slug)!,
 );

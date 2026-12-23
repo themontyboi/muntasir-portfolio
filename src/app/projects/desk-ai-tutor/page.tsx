@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { WorkflowPlayer } from "@/components/showcase/WorkflowPlayer";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -31,7 +31,6 @@ export default function DeskAITutorPage() {
   const project = getPortfolioProjects().find((item) => item.slug === "desk-ai-tutor");
   if (!project) notFound();
   const gallery = project.detailsGallery ?? [];
-  const heroImage = gallery.find((image) => image.title === "Source-Aware Study") ?? gallery[0];
 
   return (
     <main id="main-content" className="case-study">
@@ -41,14 +40,10 @@ export default function DeskAITutorPage() {
         <h1 className="display-heading mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">{project.description}</p>
         <ProjectStatus label={project.status} />
-        {heroImage ? (
-          <figure className="mt-8">
-            <div className="relative aspect-[4/3] max-h-[52vh] w-full overflow-hidden border border-[var(--border-primary)] bg-[var(--background-secondary)]">
-              <Image src={heroImage.src} alt={heroImage.alt} fill sizes="(min-width: 1152px) 64rem, 100vw" className="object-contain" loading="eager" />
-            </div>
-            <figcaption className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">{heroImage.caption}</figcaption>
-          </figure>
-        ) : null}
+        <figure className="mt-8">
+          <WorkflowPlayer title="Desk AI Tutor" src="/personal/study.mp4" poster="/personal/study.jpg" />
+          <figcaption className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">Current Alpha walkthrough. The gallery below documents the earlier interface.</figcaption>
+        </figure>
       </header>
 
       <nav className="case-contents" aria-label="Case-study sections">
@@ -58,6 +53,7 @@ export default function DeskAITutorPage() {
       <section id="overview" className="case-section">
         <h2>Overview</h2>
         <p>{project.longDescription}</p>
+        <p>In a later business textbook trial, I tested 206 replies over 47 active minutes. Table interpretation, source grounding and recall were inconsistent. The trial identified failure cases rather than proving learning outcomes.</p>
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Technical stack">
           {project.technologies.map((technology) => <Tag key={technology}>{technology}</Tag>)}
         </div>

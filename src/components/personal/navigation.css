@@ -1,0 +1,139 @@
+@font-face {
+  font-family: Atelier;
+  src: url(/personal/serif.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Atelier;
+  src: url(/personal/italic.woff2);
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Exhibit;
+  src: url(/personal/anton.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Portfolio;
+  src: url(/personal/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+.mh-header {
+  --bar: #0b1916;
+  --logo: #fbf9ef;
+  --light: #daedcc;
+  --bar-height: 72px;
+  background: var(--bar);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  font-family: Portfolio, sans-serif;
+}
+.mh-header.mh-home {
+  --bar: #faf8ee;
+  --logo: #113e33;
+  --light: #113e33;
+  --bar-height: 84px;
+}
+.mh-header > nav {
+  max-width: 1510px;
+  width: 88%;
+  padding: 0;
+  height: var(--bar-height);
+  color: var(--logo);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.mh-signature {
+  font:
+    italic 50px/1 Atelier,
+    serif;
+  min-width: 166px;
+}
+.mh-links :is(a, button) {
+  font-weight: 510;
+  font-size: 16px;
+  color: inherit;
+  cursor: pointer;
+}
+.mh-header a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.mh-links :is(a, button):hover,
+.mh-actions button:hover {
+  background: color-mix(in srgb, var(--light) 9%, transparent);
+  color: inherit;
+}
+.mh-actions button {
+  color: var(--logo);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+.mh-contact {
+  background: var(--light);
+  color: var(--bar);
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 19px;
+  height: 44px;
+  font-size: 15px;
+  border-radius: 25px;
+}
+.mh-contact:hover {
+  background: #e7ae60;
+  color: #132c23;
+}
+.mh-header > nav :focus-visible {
+  outline: 2px solid var(--logo);
+  outline-offset: 3px;
+}
+body:has(.personal) .exhibit-embers {
+  display: none;
+}
+body:has(.mh-header) {
+  --font-display: Atelier, Georgia, serif;
+  font-family: Portfolio, Arial, sans-serif;
+}
+body:has(.mh-header) .display-heading {
+  font-weight: 400;
+}
+html[data-motion-paused],
+html[data-motion-paused] * {
+  scroll-behavior: auto !important;
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .mh-links :is(a, button) {
+    padding-inline: 10px;
+  }
+  .mh-signature {
+    min-width: 112px;
+  }
+}
+@media (max-width: 1023px) {
+  .mh-header,
+  .mh-header.mh-home {
+    --bar-height: 68px;
+  }
+  .mh-signature {
+    min-width: 0;
+    font-size: 42px;
+  }
+}
+@media (max-width: 540px) {
+  .mh-contact {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 12px;
+    height: 39px;
+  }
+  .mh-actions button {
+    width: 38px;
+    height: 38px;
+  }
+}

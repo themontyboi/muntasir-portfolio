@@ -13,9 +13,11 @@ function reveal(link: HTMLElement, nav: HTMLElement) {
 export function WorkFilters({
   groups,
   chosen,
+  query,
 }: {
   groups: readonly string[];
   chosen: string;
+  query: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -68,9 +70,9 @@ export function WorkFilters({
             prefetch={false}
             scroll={false}
             aria-current={group === chosen ? "page" : undefined}
-            href={group === "All" ? "/work" : "/work?collection=" + group}
+            href={{pathname:"/work", query:{collection:group==="All"?undefined:group,q:query||undefined}}}
           >
-            {group}
+            {group==="Studio"?"Field tools":group}
           </Link>
         ))}
       </nav>

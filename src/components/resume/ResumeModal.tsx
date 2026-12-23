@@ -1,283 +1,145 @@
 "use client";
 
-import { GitBranch, Link2, Mail, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { academicHighlights, certificates, coursework, experience, resumeProjects, siteConfig, skills } from "@/data/portfolio";
+import { ArrowUpRight, GitBranch, Link2, Mail, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { practice, siteConfig } from "@/data/portfolio";
 import { RESUME_MODAL_EVENT } from "@/lib/resume-modal";
+import { Credentials } from "./Credentials";
+import { Toolkit } from "./Toolkit";
+import styles from "./ResumeModal.module.css";
 
-const skillGroups = {
-  Cybersecurity: [
-    "Nmap",
-    "Wireshark",
-    "Burp Suite",
-    "OWASP ZAP",
-    "Autopsy",
-    "FTK Imager",
-    "Network security",
-    "Digital forensics",
-    "Ethical hacking",
-    "Cloud security",
-    "DevSecOps",
-  ],
-  Development: [
-    "Python",
-    "C#",
-    "SQL",
-    "Java fundamentals",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Firebase",
-    "Unity",
-  ],
-  Infrastructure: ["Linux", "Windows", "Kubernetes", "Prometheus", "Grafana", "Git", "Visual Studio Code"],
-  "AI Systems & Application Engineering": skills["AI Systems & Application Engineering"],
-};
-
-const unityCertificate = certificates.find(
-  (certificate) => certificate.title === "Complete C# Unity Game Developer 3D",
-);
+const views = ["Skills", "Projects", "Background"] as const;
 
 export function ResumeModal() {
-  const [isOpen, setIsOpen] = useState(false);
-  const titleId = useId();
-  const modalRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState<(typeof views)[number]>("Skills");
 
   useEffect(() => {
-    function openModal() {
-      triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      setIsOpen(true);
+    function open() {
+      setView("Skills");
+      dialog.current?.showModal();
+      body.current?.scrollTo(0, 0);
     }
-
-    window.addEventListener(RESUME_MODAL_EVENT, openModal);
-    return () => window.removeEventListener(RESUME_MODAL_EVENT, openModal);
+    window.addEventListener(RESUME_MODAL_EVENT, open);
+    return () => window.removeEventListener(RESUME_MODAL_EVENT, open);
   }, []);
 
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.setTimeout(() => closeButtonRef.current?.focus(), 0);
-
-    function closeModal() {
-      setIsOpen(false);
-      window.setTimeout(() => triggerRef.current?.focus(), 0);
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeModal();
-        return;
-      }
-
-      if (event.key !== "Tab" || !modalRef.current) {
-        return;
-      }
-
-      const focusable = modalRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-
-      if (!focusable.length) {
-        return;
-      }
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isOpen]);
-
-  function closeModal() {
-    setIsOpen(false);
-    window.setTimeout(() => triggerRef.current?.focus(), 0);
-  }
-
-  if (!isOpen) {
-    return null;
-  }
-
   return (
-    <div
-      className="resume-modal-overlay"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          closeModal();
-        }
+    <dialog
+      ref={dialog}
+      className={styles.sheet}
+      aria-labelledby="cv-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) dialog.current?.close();
       }}
     >
-      <div
-        ref={modalRef}
-        className="resume-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-      >
-        <div className="resume-modal-header">
-          <div>
-            <p className="resume-kicker">Resume</p>
-            <h2 id={titleId} className="display-heading">
-              {siteConfig.name}
-            </h2>
-            <p>Software Development | Local AI | Cybersecurity</p>
-            <p>{siteConfig.location}</p>
-          </div>
+      <header>
+        <div className={styles.top}>
+          <span>Résumé / {siteConfig.shortLocation}</span>
           <button
-            ref={closeButtonRef}
             type="button"
-            className="icon-control size-10 rounded-full"
             aria-label="Close resume"
-            onClick={closeModal}
+            onClick={() => dialog.current?.close()}
           >
-            <X size={18} aria-hidden="true" />
+            <X aria-hidden size={20} />
           </button>
         </div>
-
-        <div className="resume-modal-contact" aria-label="Resume contact links">
-          <a href={`mailto:${siteConfig.email}`}>
-            <Mail size={15} aria-hidden="true" />
+        <h2 id="cv-title">{siteConfig.name}</h2>
+        <a href={siteConfig.studioUrl} target="_blank" rel="noopener noreferrer">
+          {siteConfig.studioRole} <ArrowUpRight size={16} aria-hidden />
+        </a>
+        <div className={styles.links}>
+          <a href={"mailto:" + siteConfig.email}>
+            <Mail size={16} aria-hidden />
             {siteConfig.email}
           </a>
-          <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer">
-            <Link2 size={15} aria-hidden="true" />
+          <a
+            href={siteConfig.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Link2 size={16} aria-hidden />
             LinkedIn
           </a>
-          <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">
-            <GitBranch size={15} aria-hidden="true" />
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitBranch size={16} aria-hidden />
             GitHub
           </a>
         </div>
-
-        <div className="resume-modal-body">
-          <section className="resume-modal-section">
-            <h3>Profile</h3>
-            <p>
-              Melbourne-based developer building web applications, local AI tools and gameplay
-              prototypes. Recent work includes a multimodal AI tutor, a 26-app showcase and
-              NEONCUT, a local video editing and render workspace. Cybersecurity studies inform
-              my approach to access control, evidence handling and failure recovery.
-            </p>
-          </section>
-
-          <section className="resume-modal-section">
-            <h3>Education</h3>
-            <article className="resume-modal-entry">
-              <h4>Bachelor of Cybersecurity</h4>
-              <p>Australasian Academy of Higher Education</p>
-              <p>Melbourne, Victoria</p>
-              <p>In progress</p>
-            </article>
-            <div className="resume-modal-columns">
-              <div>
-                <h4>Selected coursework</h4>
-                <ul>{coursework.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-              <div>
-                <h4>Academic highlights</h4>
-                <ul>{academicHighlights.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
-            </div>
-            <article className="resume-modal-entry">
-              <h4>Previous Study</h4>
-              <p>Prior study toward Bachelor of Software Engineering</p>
-              <p>RMIT University</p>
-              <p>Melbourne, Victoria</p>
-            </article>
-          </section>
-
-          <section className="resume-modal-section">
-            <h3>Technical Skills</h3>
-            <div className="resume-modal-skill-grid">
-              {Object.entries(skillGroups).map(([group, items]) => (
-                <div key={group}>
-                  <h4>{group}</h4>
-                  <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="resume-modal-section">
-            <h3>Selected Projects</h3>
-            <div className="resume-modal-projects">
-              {resumeProjects.map((project) => (
-                <article key={project.title}>
-                  <h4>{project.title}</h4>
-                  <p className="resume-tech">{project.subtitle}</p>
-                  {project.bullets?.length ? (
-                    <ul className="resume-project-bullets">
-                      {project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                    </ul>
-                  ) : <p>{project.description}</p>}
-                  <p className="resume-tech">{project.tech}</p>
-                  {project.status ? <p>{project.status}</p> : null}
-                  {project.href ? (
-                    <a className="resume-project-link" href={project.href} target="_blank" rel="noopener noreferrer">
-                      <GitBranch size={15} aria-hidden="true" />
-                      {project.hrefLabel}
-                    </a>
-                  ) : null}
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="resume-modal-section">
-            <h3>Experience</h3>
-            <div className="resume-modal-columns">
-              {experience.map((item) => (
-                <article key={item.role} className="resume-modal-entry">
-                  <h4>{item.employer}</h4>
-                  <p>{item.role}</p>
-                  {item.supportingLabel ? <p>{item.supportingLabel}</p> : null}
-                  {item.type ? <p>{item.type}</p> : null}
-                  <p>{item.location}</p>
-                  {item.dates ? <p>{item.dates}</p> : null}
-                  <ul>{item.themes.map((theme) => <li key={theme}>{theme}</li>)}</ul>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {unityCertificate ? (
-            <section className="resume-modal-section">
-              <h3>Professional Development</h3>
-              <article className="resume-modal-entry">
-                <h4>{unityCertificate.title}</h4>
-                <p>{unityCertificate.provider}</p>
-                <p>{unityCertificate.issueDate}</p>
-                <p>{unityCertificate.courseLength}</p>
-                {unityCertificate.instructors?.map((instructor) => (
-                  <p key={instructor}>{instructor}</p>
-                ))}
-              </article>
-            </section>
-          ) : null}
-        </div>
+      </header>
+      <div
+        role="group"
+        aria-label="Résumé sections"
+        className={styles.switcher}
+      >
+        {views.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={view === name}
+            onClick={() => {
+              setView(name);
+              body.current?.scrollTo(0, 0);
+            }}
+          >
+            {name}
+          </button>
+        ))}
       </div>
-    </div>
+      <div
+        ref={body}
+        tabIndex={0}
+        role="region"
+        aria-label={view}
+        className={styles.content}
+      >
+        {view === "Background" ? (
+          <Credentials full />
+        ) : view === "Skills" ? (
+          <>
+            <p className={styles.profile}>
+              I build local AI tools, offline web apps and games. My
+              cybersecurity studies shape how I handle user data, verify
+              evidence and design for recovery when software fails.
+            </p>
+            <Toolkit />
+          </>
+        ) : (
+          <div className={styles.projects}>
+            {practice.map(({ title, examples }) => (
+              <section key={title}>
+                <h3>{title}</h3>
+                {examples.map((example) => (
+                  <article key={example.slug}>
+                    <a
+                      href={"/projects/" + example.slug}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {example.name} <ArrowUpRight size={16} aria-hidden />
+                    </a>
+                    <p>{example.work}</p>
+                    {"github" in example && example.github && (
+                      <a
+                        href={example.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <GitBranch size={15} aria-hidden /> GitHub
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    </dialog>
   );
 }

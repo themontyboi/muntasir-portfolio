@@ -1,0 +1,19 @@
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px 36px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.tools > div {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.tools dt {
+  font: 29px/1.15 Atelier, serif;
+  margin-bottom: 8px;
+}
+.tools dd {
+  color: var(--muted);
+  text-wrap: pretty;
+}

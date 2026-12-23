@@ -19,7 +19,7 @@ export function GameplayLoop({ src, poster, alt, sizes }: Props) {
     const conceal = () => video.removeAttribute("data-playing");
     const reveal = () => { if (eligible) video.dataset.playing = ""; };
     const sync = () => {
-      const allowed = visible && !document.hidden && !motion.matches && !root.hasAttribute("data-motion-paused");
+      const allowed = visible && !document.hidden && !motion.matches && !root.hasAttribute("data-motion-paused") && !document.querySelector("dialog[open]");
       if (eligible === allowed) return;
       eligible = allowed;
       video.autoplay = allowed;
@@ -39,6 +39,7 @@ export function GameplayLoop({ src, poster, alt, sizes }: Props) {
     const policy = new MutationObserver(sync);
     viewport.observe(video);
     policy.observe(root, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    policy.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     video.addEventListener("playing", reveal);
