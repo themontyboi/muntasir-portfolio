@@ -12,6 +12,14 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
+    "@id": `${siteConfig.url}/#person`,
+    url: siteConfig.url,
+    jobTitle: siteConfig.studioRole,
+    worksFor: {
+      "@type": "Organization",
+      name: "Greeneyed Studios",
+      url: siteConfig.studioUrl,
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Melbourne",

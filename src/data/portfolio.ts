@@ -12,7 +12,7 @@ import { existingUniversityCases } from "@/data/university";
 
 export const siteConfig = {
   name: "Muntasir Hasan",
-  url: "https://muntasir-portfolio-eight.vercel.app",
+  url: "https://muntasirhasan.dev",
   location: "Melbourne, Victoria, Australia",
   shortLocation: "Melbourne, Australia",
   studioRole: "Founder, Greeneyed Studios",
